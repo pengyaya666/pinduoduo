@@ -1,14 +1,38 @@
 <template>
   <nav>
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
+    <router-link
+      to="/"
+      class="nav-link"
+    >首页</router-link
+    >
+    |
+    <router-link
+      to="/about"
+      class="nav-link"
+    >进入后台</router-link
+    >
+    <router-link
+      to="/login"
+      class="nav-link"
+    >登录</router-link
+    >
   </nav>
-  <router-view/>
+  <router-view />
 </template>
+
+<script>
+export default {
+  methods: {
+    handleLogin() {
+      this.$router.push("/login");
+    },
+  },
+};
+</script>
 
 <style lang="less">
 #app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-family: '宋体', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
@@ -17,14 +41,23 @@
 
 nav {
   padding: 30px;
+}
 
-  a {
-    font-weight: bold;
-    color: #2c3e50;
+.nav-link {
+  font-size: 24px;
+  padding: 10px 30px;
+  text-decoration: none;
+  color: rgb(201, 236, 250);
+  font-weight: bold;
+}
 
-    &.router-link-exact-active {
-      color: #42b983;
-    }
-  }
+.nav-link:hover {
+  color: #409eff;
+}
+
+.nav-link.router-link-exact-active {
+  color: rgb(201, 236, 250);
+  background-color: lightgray;
+  border-radius: 10px;
 }
 </style>
